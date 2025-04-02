@@ -1,0 +1,20 @@
+<tr id="<%= dom_id(task) %>" class="fade-in border-t hover:bg-gray-50 <%= 'opacity-60 line-through text-gray-500' if task.done %>">
+  <td class="py-2 px-4"><%= task.title %></td>
+
+  <td class="py-2 px-4 text-center">
+    <%= form_with url: toggle_done_task_path(task), method: :patch, data: { turbo_stream: true } do %>
+      <%= check_box_tag "done", "1", task.done, onchange: "this.form.requestSubmit();" %>
+    <% end %>
+  </td>
+
+  <td class="py-2 px-4">
+    <div class="flex items-center space-x-2">
+      <%= link_to "Ver", task, class: "px-2 py-1 rounded text-blue-600 hover:bg-blue-100 text-sm font-medium" %>
+      <%= link_to "Editar", edit_task_path(task), class: "px-2 py-1 rounded text-yellow-700 hover:bg-yellow-100 text-sm font-medium" %>
+      <%= button_to "Apagar", task_path(task), method: :delete,
+          data: { turbo_stream: true, turbo_confirm: "Tem certeza que deseja excluir esta tarefa?" },
+          class: "px-2 py-1 rounded bg-red-100 hover:bg-red-200 text-red-700 text-sm font-medium" %>
+    </div>
+  </td>
+
+</tr>

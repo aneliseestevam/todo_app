@@ -1,0 +1,31 @@
+<div class="max-w-3xl mx-auto p-6">
+  <h1 class="text-3xl font-bold mb-4">Lista de Tarefas</h1>
+
+  <div class="mb-4">
+    <%= link_to "Nova Tarefa", new_task_path, class: "bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded shadow" %>
+  </div>
+
+  <div class="flex gap-2 mb-4">
+    <%= link_to "Todas", tasks_path, class: "text-sm px-3 py-1 rounded bg-gray-200 hover:bg-gray-300" %>
+    <%= link_to "Pendentes", tasks_path(filter: "pending"), class: "text-sm px-3 py-1 rounded bg-yellow-200 hover:bg-yellow-300" %>
+    <%= link_to "Concluídas", tasks_path(filter: "done"), class: "text-sm px-3 py-1 rounded bg-green-200 hover:bg-green-300" %>
+  </div>
+
+
+  <table class="min-w-full bg-white shadow-md rounded border border-gray-200">
+    <thead>
+      <tr class="bg-gray-100 text-left text-sm uppercase font-bold text-gray-600">
+        <th class="py-2 px-4">Título</th>
+        <th class="py-2 px-4 text-center">Feita?</th>
+        <th class="py-2 px-4">Ações</th>
+      </tr>
+    </thead>
+
+
+    <tbody>
+      <% @tasks.each do |task| %>
+        <%= render task %>
+      <% end %>
+    </tbody>
+  </table>
+</div>

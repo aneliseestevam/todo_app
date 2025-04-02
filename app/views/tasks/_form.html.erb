@@ -1,0 +1,15 @@
+<%= form_with(model: task, local: true) do |form| %>
+  <div class="mb-4">
+    <%= form.label :title, "Título", class: "block text-gray-700 font-medium mb-2" %>
+    <%= form.text_field :title, class: "w-full px-4 py-2 border rounded shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500" %>
+  </div>
+
+  <div class="mb-6">
+    <label class="inline-flex items-center">
+      <%= form.check_box :done, class: "mr-2 leading-tight" %>
+      <span class="text-gray-700">Marcar como concluída</span>
+    </label>
+  </div>
+
+  <%= form.submit task.new_record? ? "Criar Tarefa" : "Atualizar Tarefa", class: "bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-4 rounded shadow" %>
+<% end %>

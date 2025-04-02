@@ -1,0 +1,11 @@
+<div class="max-w-xl mx-auto p-6 bg-white shadow rounded">
+  <h2 class="text-2xl font-bold mb-4"><%= @task.title %></h2>
+  <p class="text-lg mb-2">
+    Status: <strong><%= @task.done ? "✅ Concluída" : "❌ Pendente" %></strong>
+  </p>
+
+  <div class="space-x-2 mt-4">
+    <%= link_to "Editar", edit_task_path(@task), class: "text-yellow-600 hover:underline" %>
+    <%= link_to "Voltar", tasks_path, class: "text-blue-600 hover:underline" %>
+  </div>
+</div>
